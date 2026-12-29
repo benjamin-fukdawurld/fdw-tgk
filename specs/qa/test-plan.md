@@ -19,6 +19,11 @@ Ce qui est vérifié, package par package, et ce qui manque. La stratégie : [RE
 - **Vérifié** : ce qu'affiche chaque exemple vivant des tutoriels (`src/examples/examples.spec.ts`).
 - **Manques** : le bouton « Exécuter » dans un navigateur.
 
+### `tools/eslint`
+
+- **Vérifié** : chaque forme d'import d'un package lié non déclaré ; un package lié déclaré mais importé nulle part, ou seulement par un spec, un commentaire ou une chaîne ; une version déclarée différente de celle du package lié, ou en plage ; les autres packages et les autres champs ignorés.
+- **Manques** : un import fait seulement par une page `.mdx` ou `.astro`, que la règle ne lit pas.
+
 ## La couverture relevée
 
 Écrite par `npm run coverage`, puis `npm run coverage:update`. Un tiret : pas de code à couvrir.

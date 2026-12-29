@@ -12,7 +12,8 @@
     "sharedGlobals": [
       "{workspaceRoot}/tools/eslint/**/*",
       "{workspaceRoot}/tools/vitest/**/*",
-      "{workspaceRoot}/tsconfig.base.json"
+      "{workspaceRoot}/tsconfig.base.json",
+      { "runtime": "node tools/repo/linked-versions.mjs" }
     ]
   },
   "plugins": [

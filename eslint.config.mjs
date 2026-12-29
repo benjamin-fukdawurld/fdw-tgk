@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import * as jsonc from 'jsonc-eslint-parser';
 import { linkedDependencies } from './tools/eslint/linked-dependencies.mjs';
 
 const eslintConfig = [
@@ -49,6 +50,15 @@ const eslintConfig = [
     // What a package publishes; its specs use the root devDependencies.
     files: ['**/src/**/*.ts', '**/src/**/*.tsx'],
     ignores: ['**/*.spec.ts', '**/*.spec.tsx'],
+    plugins: {
+      local: { rules: { 'linked-dependencies': linkedDependencies } },
+    },
+    rules: { 'local/linked-dependencies': 'error' },
+  },
+  {
+    // What a package declares: still imported, at the linked version.
+    files: ['**/package.json'],
+    languageOptions: { parser: jsonc },
     plugins: {
       local: { rules: { 'linked-dependencies': linkedDependencies } },
     },
