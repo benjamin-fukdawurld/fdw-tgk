@@ -1,4 +1,5 @@
 import ambush from './ambush.js';
+import dice from './dice.js';
 import duel from './duel.js';
 
 /** What the live examples of the tutorials print. */
@@ -31,6 +32,14 @@ describe('the live examples', () => {
       'Round 2: wolf',
       'Error: the bow broke',
       'Still wolf, 5 arrows',
+    ]);
+  });
+
+  it('dice: loaded, random, then changed', async () => {
+    expect(await output(dice)).toEqual([
+      '2d6+3: [4, 1] = 8',
+      expect.stringMatching(/^2d6\+3: \[[1-6], [1-6]\] = \d+$/),
+      '2d8+2',
     ]);
   });
 });

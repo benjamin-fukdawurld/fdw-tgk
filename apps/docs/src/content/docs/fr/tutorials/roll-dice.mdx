@@ -1,0 +1,18 @@
+---
+title: Lancer les dés
+description: Une règle, lancée avec des dés truqués, puis avec de vrais dés.
+---
+
+import Example from '../../../../components/Example.astro';
+
+Une épée inflige `2d6+3`. On veut de vrais dés dans le jeu et des dés connus dans les tests, sans toucher à la règle.
+
+La règle reçoit un **lanceur**, la fonction qui lance un dé. `loadedRoller` donne les faces choisies, `randomRoller` en donne de vraies.
+
+<Example name="dice" />
+
+Exécutez-le plusieurs fois : seule la deuxième ligne change.
+
+La dernière ligne double les dés, pas le modificateur. `parseDice` rend un objet simple, qu'une règle change comme n'importe quelle valeur.
+
+Ensuite : la notation et les lanceurs en détail, dans le [guide des dés](/fdw-tgk/fr/guides/dice/).

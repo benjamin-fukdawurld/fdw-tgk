@@ -102,6 +102,9 @@ A task is finished only when all of these hold:
 - Minimal chat replies: a few lines, no option surveys. Effort goes into code,
   tests and docs.
 - Never commit, push or open a PR unless explicitly asked.
+- **Commit message at the end of every step**: when a step leaves something to
+  commit, end the reply with a ready-to-use message for **each repository
+  touched** (`type(scope): summary`, in English, as in `git log`).
 - Never attribute work to Claude in PRs or commits: no
   `Co-Authored-By: Claude …`, no "🤖 Generated with Claude Code"; Claude never
   appears as author or co-author.

@@ -7,6 +7,7 @@
     "@astrojs/starlight": "^0.43.4",
     "@fdw-kit/events": "0.0.1",
     "@fdw-kit/pipeline": "0.0.1",
+    "@fdw-tgk/dice": "0.0.1",
     "@fdw-tgk/turn": "0.0.1",
     "astro": "^7.5.4",
     "starlight-typedoc": "^0.23.3",

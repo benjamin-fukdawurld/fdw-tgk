@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import { createStarlightTypeDocPlugin } from 'starlight-typedoc';
 
 // The API reference, from the TSDoc comments of each package.
-const references = ['turn'].map((name) => {
+const references = ['turn', 'dice'].map((name) => {
   const [plugin, sidebarGroup] = createStarlightTypeDocPlugin();
   return {
     sidebarGroup,

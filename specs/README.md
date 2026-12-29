@@ -9,6 +9,7 @@ Les designs, le plan et le suivi du projet, en français. La documentation publi
 ## Les designs
 
 - [Le tour](design/turn.md)
+- [Les dés](design/dice.md)
 
 ## Les règles
 

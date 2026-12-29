@@ -1,0 +1,18 @@
+---
+title: Roll the dice
+description: One rule, thrown with loaded dice, then with real ones.
+---
+
+import Example from '../../../components/Example.astro';
+
+A sword deals `2d6+3`. We want real dice in the game, and known ones in the tests, without touching the rule.
+
+The rule receives a **roller**, the function that throws one die. `loadedRoller` gives the faces you chose, `randomRoller` gives real ones.
+
+<Example name="dice" />
+
+Run it several times: only the second line changes.
+
+The last line doubles the dice and not the modifier. `parseDice` returns a plain object, so a rule changes it like any other value.
+
+Next: everything about the notation and the rollers, in the [guide to dice](/fdw-tgk/guides/dice/).
