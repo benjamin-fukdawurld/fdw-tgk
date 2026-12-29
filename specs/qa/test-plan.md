@@ -7,7 +7,6 @@ Ce qui est vérifié, package par package, et ce qui manque. La stratégie : [RE
 ### `packages/turn`
 
 - **Vérifié** : le tri et les égalités, l'enchaînement des tours et des rounds (aussi par propriétés), les arrivées et les départs, entre deux tours et pendant un tour, une phase interrompue sans `next()`, le refus d'une action et celui d'une phase, le tour annulé par une erreur ou un `AbortSignal`, chaque invariant violé dans chaque phase, les invariants de l'appelant, le journal rejoué, `turn.ended` (ses données, sa place, son émission par la boucle), les états refusés au départ, `removeBySource`.
-- **Manques** : l'exécution dans un navigateur.
 
 ### `packages/dice`
 
@@ -17,7 +16,8 @@ Ce qui est vérifié, package par package, et ce qui manque. La stratégie : [RE
 ### `apps/docs`
 
 - **Vérifié** : ce qu'affiche chaque exemple vivant des tutoriels (`src/examples/examples.spec.ts`).
-- **Manques** : le bouton « Exécuter » dans un navigateur.
+- **Vérifié dans Chrome** : le bouton « Exécuter » de chaque exemple, en anglais et en français, donc les packages que les exemples utilisent (`npm run docs:examples`).
+- **Manques** : les autres navigateurs.
 
 ### `tools/eslint`
 

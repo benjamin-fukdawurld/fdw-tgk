@@ -60,7 +60,8 @@ A task is finished only when all of these hold:
 2. **Code formatted**: `npm run format`, then `npm run format:check` is clean.
 3. **CI green** locally: `npm run ci` runs the steps of
    `.github/workflows/ci.yml` (format, typecheck, lint, test, build,
-   `ci:test`, `docs:check`, `docs:links`).
+   `ci:test`, `docs:check`, `docs:links`,
+   `docs:examples`).
    Report any failure with its output; never hide it.
 4. **Docs up to date + tutorials**: guides updated and tutorial(s) in
    `apps/docs/src/content/docs/tutorials` (EN and FR, live example).

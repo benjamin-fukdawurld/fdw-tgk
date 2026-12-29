@@ -1,10 +1,11 @@
 # Stratégie de test
 
-| Niveau        | Où                                         | Ce qu'il prouve                                        |
-| ------------- | ------------------------------------------ | ------------------------------------------------------ |
-| Unitaire      | `src/**/*.spec.ts` de chaque package       | Les règles du package, y compris ses chemins d'erreur  |
-| Outils        | `tools/**/*.test.mjs` (`npm run ci:test`)  | Les scripts du dépôt                                   |
-| Documentation | `npm run docs:check`, `npm run docs:links` | Les traductions, les exemples des tutoriels, les liens |
+| Niveau        | Où                                         | Ce qu'il prouve                                                                                       |
+| ------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Unitaire      | `src/**/*.spec.ts` de chaque package       | Les règles du package, y compris ses chemins d'erreur                                                 |
+| Outils        | `tools/**/*.test.mjs` (`npm run ci:test`)  | Les scripts du dépôt                                                                                  |
+| Documentation | `npm run docs:check`, `npm run docs:links` | Les traductions, les exemples des tutoriels, les liens                                                |
+| Navigateur    | `npm run docs:examples`                    | Chaque bouton « Exécuter » de la documentation affiche dans Chrome ce que l'exemple affiche dans Node |
 
 Une règle se teste au plus bas niveau possible.
 

@@ -1,5 +1,6 @@
 # The checks of every pull request and of main; `npm run ci` runs the same
-# ones locally.
+# ones locally. On main, the documentation checked is then published on GitHub
+# Pages (Settings > Pages > Source: GitHub Actions).
 #
 # The packages of fdw-kit are not published yet: their main
 # branch is checked out beside this repository, and built.
@@ -15,7 +16,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never in the middle of a publication.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   main:
@@ -49,4 +51,25 @@ jobs:
       - run: npm run ci:test
       - run: npm run docs:check
       - run: npm run docs:links
+      - run: npm run docs:examples
       - run: node tools/ci/coverage.mjs
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
+        with:
+          path: fdw-tgk/apps/docs/dist
+
+  publish:
+    if: github.event_name == 'push'
+    needs: main
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -19,7 +19,8 @@
     "ci:test": "node --test \"tools/**/*.test.mjs\"",
     "docs:check": "node tools/docs/pages.mjs",
     "docs:links": "node tools/docs/links.mjs apps/docs/dist /fdw-tgk/",
-    "ci": "npm run format:check && nx run-many -t typecheck lint test build && npm run ci:test && npm run docs:check && npm run docs:links"
+    "docs:examples": "node tools/docs/examples.mjs apps/docs/dist /fdw-tgk/ apps/docs/src/examples",
+    "ci": "npm run format:check && nx run-many -t typecheck lint test build && npm run ci:test && npm run docs:check && npm run docs:links && npm run docs:examples"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -40,6 +41,7 @@
     "fast-check": "^5.0.1",
     "jsonc-eslint-parser": "^2.1.0",
     "nx": "24.1.0",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.8.1",
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
