@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import { linkedDependencies } from './tools/eslint/linked-dependencies.mjs';
 
 const eslintConfig = [
   ...nx.configs['flat/base'],
@@ -43,6 +44,15 @@ const eslintConfig = [
     rules: {
       '@typescript-eslint/no-floating-promises': 'error',
     },
+  },
+  {
+    // What a package publishes; its specs use the root devDependencies.
+    files: ['**/src/**/*.ts', '**/src/**/*.tsx'],
+    ignores: ['**/*.spec.ts', '**/*.spec.tsx'],
+    plugins: {
+      local: { rules: { 'linked-dependencies': linkedDependencies } },
+    },
+    rules: { 'local/linked-dependencies': 'error' },
   },
   {
     files: [

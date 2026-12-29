@@ -1,0 +1,78 @@
+---
+// A live example: the source of src/examples/<name>.ts, and a button that runs
+// this very file in the page.
+import { Code } from '@astrojs/starlight/components';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const sources = import.meta.glob<string>('../examples/*.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const code = sources[`../examples/${name}.ts`];
+if (code === undefined) throw new Error(`No example named "${name}"`);
+
+const french = Astro.locals.starlightRoute.lang === 'fr';
+---
+
+<div class="example not-content" data-example={name}>
+  <Code code={code} lang="ts" title={`${name}.ts`} />
+  <button type="button">{french ? 'Exécuter' : 'Run'}</button>
+  <pre aria-live="polite" hidden></pre>
+</div>
+
+<script>
+  type Run = (log: (line: string) => void) => Promise<void>;
+
+  const examples = import.meta.glob<{ default: Run }>([
+    '../examples/*.ts',
+    '!../examples/*.spec.ts',
+  ]);
+
+  for (const element of document.querySelectorAll<HTMLElement>(
+    '[data-example]',
+  )) {
+    const load = examples[`../examples/${element.dataset.example}.ts`];
+    // The code block has a button of its own (copy).
+    const button = element.querySelector<HTMLElement>(':scope > button');
+    const output = element.querySelector<HTMLElement>(':scope > pre');
+    if (!load || !button || !output) continue;
+    button.addEventListener('click', async () => {
+      const lines: string[] = [];
+      try {
+        const example = await load();
+        await example.default((line) => lines.push(line));
+      } catch (error) {
+        lines.push(String(error));
+      }
+      output.textContent = lines.join('\n');
+      output.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .example {
+    margin-block: 1.5rem;
+  }
+  .example > button {
+    margin-top: 0.75rem;
+    padding: 0.4rem 1rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-text-invert);
+    font: inherit;
+    cursor: pointer;
+  }
+  .example > pre {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    overflow-x: auto;
+  }
+</style>

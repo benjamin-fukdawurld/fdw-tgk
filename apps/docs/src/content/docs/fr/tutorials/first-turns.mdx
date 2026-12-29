@@ -1,0 +1,31 @@
+---
+title: Jouer les premiers tours
+description: Un duel tour après tour, puis une action refusée, un étourdissement, une embuscade et un tour annulé.
+---
+
+import Example from '../../../../components/Example.astro';
+
+Un chevalier et un gobelin s'affrontent. On joue leurs tours jusqu'à ce qu'il n'en reste qu'un, puis on regarde ce qui se passe quand un tour ne se déroule pas comme prévu.
+
+## Un duel
+
+L'état contient le curseur, les événements et les points de vie. Deux middlewares font les règles : un coup dans `actions`, un poison dans `end`.
+
+Une créature sans point de vie part, avec `leave`. La boucle adopte le nouvel état, puis émet les événements enregistrés.
+
+<Example name="duel" />
+
+Le gobelin a une initiative plus basse : `createCursor` le place second. Au round 2 il tombe, et c'est donc encore au chevalier.
+
+## Quand un tour tourne mal
+
+Trois tours, quatre cas :
+
+1. **Une action est refusée.** L'archer tire deux fois avec une seule flèche. Le second tir est annulé, le tour continue.
+2. **Un participant est étourdi.** Un middleware n'appelle pas `next()` : pas d'actions, mais le tour se termine.
+3. **Quelqu'un arrive.** Pendant ce même tour, un loup entre au-dessus du garde. Il joue en tête du round 2.
+4. **Une erreur.** Le tour du loup échoue après un tir réussi. Le tour entier est annulé : la flèche est revenue, et c'est toujours au loup.
+
+<Example name="ambush" />
+
+Ensuite : toutes les règles, dans le [guide des tours](/fdw-tgk/fr/guides/turn/).

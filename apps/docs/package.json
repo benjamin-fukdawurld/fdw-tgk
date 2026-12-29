@@ -5,7 +5,13 @@
   "type": "module",
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
-    "astro": "^7.5.4"
+    "@fdw-kit/events": "0.0.1",
+    "@fdw-kit/pipeline": "0.0.1",
+    "@fdw-tgk/turn": "0.0.1",
+    "astro": "^7.5.4",
+    "starlight-typedoc": "^0.23.3",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.2"
   },
   "nx": {
     "name": "docs",

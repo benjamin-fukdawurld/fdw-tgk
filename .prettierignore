@@ -5,3 +5,4 @@ out-tsc
 /coverage
 /.nx
 package-lock.json
+apps/docs/src/content/docs/api

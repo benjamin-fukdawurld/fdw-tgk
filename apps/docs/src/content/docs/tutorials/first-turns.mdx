@@ -1,0 +1,31 @@
+---
+title: Play the first turns
+description: A duel turn after turn, then a refused action, a stun, an ambush and a turn undone.
+---
+
+import Example from '../../../components/Example.astro';
+
+A knight and a goblin fight. We play their turns until one is left, then see what happens when a turn does not go as planned.
+
+## A duel
+
+The state holds the cursor, the events and the hit points. Two middlewares make the rules: a strike in `actions`, a poison in `end`.
+
+A creature with no hit points left calls `leave`. The loop takes the new state, then emits the recorded events.
+
+<Example name="duel" />
+
+The goblin rolled lower: `createCursor` puts it second. In round 2 it falls, so the knight is next again.
+
+## When a turn goes wrong
+
+Three turns, four cases:
+
+1. **An action is refused.** The archer shoots twice with one arrow. The second shot is undone, the turn goes on.
+2. **A participant is stunned.** A middleware does not call `next()`: no actions, but the turn ends.
+3. **Someone comes in.** During that same turn, a wolf joins above the guard. It plays at the top of round 2.
+4. **An error.** The wolf's turn throws after a successful shot. The whole turn is undone: the arrow is back, and it is still the wolf's turn.
+
+<Example name="ambush" />
+
+Next: every rule, in the [guide of the turns](/fdw-tgk/guides/turn/).

@@ -8,6 +8,9 @@ const eslintConfig = [
       '@nx/dependency-checks': [
         'error',
         {
+          // Linked from outside the workspace: Nx does not see their imports.
+          // local/linked-dependencies checks that they are declared.
+          ignoredDependencies: ['@fdw-kit/events', '@fdw-kit/pipeline'],
           ignoredFiles: [
             '{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}',
             '{projectRoot}/vitest.config.{js,ts,mjs,mts}',

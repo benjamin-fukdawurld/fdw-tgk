@@ -4,5 +4,9 @@ Ce qui a été fait, la date la plus récente en haut. Ce qui reste : [roadmap.m
 
 ## 29 décembre 2026
 
+- **Lot 1, `@fdw-tgk/turn`** : le curseur de tour, les trois phases, les invariants et l'événement `turn.ended`, selon le [design](design/turn.md). Le tour entier est une seule transaction, décision validée. Un écart avec le design d'origine : les invariants du curseur sont vérifiés à la fin de la dernière phase, avant l'avance, et non au commit.
+- Une règle ESLint locale, `local/linked-dependencies` (`tools/eslint`), signale un package `@fdw-kit/*` importé par le code d'un package mais absent de son `package.json`. `@nx/dependency-checks` ne le peut pas : Nx ne voit pas les packages liés hors du dépôt.
+- La documentation a son guide des tours, un tutoriel avec deux exemples vivants, testés, et la référence d'API générée (`starlight-typedoc`).
 - Le dépôt est créé : l'espace de travail (Nx, TypeScript, ESLint, Prettier, Vitest), la couverture, le CI et la documentation Starlight.
-- `@fdw-tgk/turn` est un squelette vide ; son seul test vérifie le lien avec `fdw-kit`.
+- `@fdw-tgk/turn` commence par un squelette vide.
+- Le [design](design/turn.md) de `turn` est complété, son API vérifiée par un prototype jetable. La fin de tour notifie par `@fdw-kit/events`.

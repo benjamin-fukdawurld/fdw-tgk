@@ -10,6 +10,7 @@
       "!{projectRoot}/tsconfig.spec.json"
     ],
     "sharedGlobals": [
+      "{workspaceRoot}/tools/eslint/**/*",
       "{workspaceRoot}/tools/vitest/**/*",
       "{workspaceRoot}/tsconfig.base.json"
     ]
