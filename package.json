@@ -1,0 +1,53 @@
+{
+  "name": "@fdw-tgk/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "siblings": [
+    "fdw-kit"
+  ],
+  "scripts": {
+    "siblings": "node tools/repo/siblings.mjs",
+    "build": "nx run-many -t build",
+    "build:packages": "nx run-many -t build --projects=packages/*",
+    "test": "nx run-many -t test",
+    "docs": "nx run docs:dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "coverage": "nx run-many -t test && node tools/ci/coverage.mjs",
+    "coverage:update": "node tools/ci/coverage.mjs --update specs/qa/test-plan.md && prettier --write specs/qa/test-plan.md",
+    "ci:test": "node --test \"tools/**/*.test.mjs\"",
+    "docs:check": "node tools/docs/pages.mjs",
+    "docs:links": "node tools/docs/links.mjs apps/docs/dist /fdw-tgk/",
+    "ci": "npm run format:check && nx run-many -t typecheck lint test build && npm run ci:test && npm run docs:check && npm run docs:links"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.0",
+    "@fdw-kit/pipeline": "file:../fdw-kit/packages/pipeline",
+    "@nx/eslint": "24.1.0",
+    "@nx/eslint-plugin": "24.1.0",
+    "@nx/js": "24.1.0",
+    "@nx/vitest": "24.1.0",
+    "@swc-node/register": "1.11.1",
+    "@swc/core": "1.15.8",
+    "@swc/helpers": "0.5.18",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "~5.0.1",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jsonc-eslint-parser": "^2.1.0",
+    "nx": "24.1.0",
+    "prettier": "^3.8.1",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^8.0.0",
+    "vitest": "~5.0.1"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "packageManager": "npm@11.9.0"
+}

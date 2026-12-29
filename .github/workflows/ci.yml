@@ -1,0 +1,52 @@
+# The checks of every pull request and of main; `npm run ci` runs the same
+# ones locally.
+#
+# The packages of fdw-kit are not published yet: their main
+# branch is checked out beside this repository, and built.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NX_DAEMON: 'false'
+    defaults:
+      run:
+        working-directory: fdw-tgk
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: benjamin-fukdawurld/fdw-kit
+          path: fdw-kit
+
+      - uses: actions/checkout@v5
+        with:
+          path: fdw-tgk
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '*/package-lock.json'
+
+      - run: npm run siblings
+      - run: npm ci
+      - run: npm run format:check
+      - run: npx nx run-many -t typecheck lint test build
+      - run: npm run ci:test
+      - run: npm run docs:check
+      - run: npm run docs:links
+      - run: node tools/ci/coverage.mjs

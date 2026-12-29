@@ -1,0 +1,70 @@
+{
+  "name": "@fdw-tgk/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.4"
+  },
+  "nx": {
+    "name": "docs",
+    "targets": {
+      "dev": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "astro dev",
+          "cwd": "apps/docs"
+        },
+        "continuous": true,
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "build": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "astro build",
+          "cwd": "apps/docs"
+        },
+        "cache": true,
+        "dependsOn": [
+          "^build"
+        ],
+        "inputs": [
+          "default",
+          "^production"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      },
+      "preview": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "astro preview",
+          "cwd": "apps/docs"
+        },
+        "continuous": true,
+        "dependsOn": [
+          "build"
+        ]
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "astro check",
+          "cwd": "apps/docs"
+        },
+        "cache": true,
+        "dependsOn": [
+          "^build"
+        ],
+        "inputs": [
+          "default",
+          "^production"
+        ]
+      }
+    }
+  }
+}
