@@ -4,6 +4,7 @@ Ce qui a été fait, la date la plus récente en haut. Ce qui reste : [roadmap.m
 
 ## 29 décembre 2026
 
+- La publication sur npm est déscopée pour l'instant. Seule la documentation sera publiée, sur GitHub Pages, une fois tout le reste terminé.
 - **`@fdw-tgk/dice`** : la notation `2d6+3`, un lancer en données simples et un lanceur injecté, selon le [design](design/dice.md), avec son guide et le tutoriel « Lancer les dés ». Le besoin vient de `@fdw-dnd5/core`. Le package remplace [`dice`](https://github.com/benjamin-fukdawurld/dice), dont il reprend la notation sans le code : ses instances de classe sont refusées par `pipeline`, et son générateur global ne s'injecte pas.
 - **Lot 1, `@fdw-tgk/turn`** : le curseur de tour, les trois phases, les invariants et l'événement `turn.ended`, selon le [design](design/turn.md). Le tour entier est une seule transaction, décision validée. Un écart avec le design d'origine : les invariants du curseur sont vérifiés à la fin de la dernière phase, avant l'avance, et non au commit.
 - Une règle ESLint locale, `local/linked-dependencies` (`tools/eslint`), signale un package `@fdw-kit/*` importé par le code d'un package mais absent de son `package.json`. `@nx/dependency-checks` ne le peut pas : Nx ne voit pas les packages liés hors du dépôt.
