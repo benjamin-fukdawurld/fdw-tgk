@@ -23,5 +23,5 @@ npm run ci        # everything the CI checks
 npm run docs      # the documentation, served locally
 ```
 
-- Documentation (English and French): `apps/docs`
+- Documentation (English and French): <https://benjamin-fukdawurld.github.io/fdw-tgk/>, from `apps/docs`
 - Specifications, roadmap and test plan (French): [specs/](specs/README.md)

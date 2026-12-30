@@ -2,12 +2,7 @@
 
 Ce qui reste à faire, dans l'ordre. Ce qui est fait est au [journal](journal.md).
 
-## Lot 3 : publier la documentation
-
-La CI publie la documentation à chaque push sur `main`. Il reste à :
-
-- choisir « GitHub Actions » comme source dans les réglages du dépôt (Settings > Pages) ;
-- vérifier le site en ligne : `https://benjamin-fukdawurld.github.io/fdw-tgk/`.
+Aucun lot en cours : les lots prévus sont terminés.
 
 ## Déscopé pour l'instant
 
