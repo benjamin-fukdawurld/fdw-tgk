@@ -103,6 +103,30 @@ export function moveBefore(
   };
 }
 
+/**
+ * Two participants exchange their places and their initiatives. Neither can be
+ * the one whose turn it is: the turns after it would be lost, or doubled.
+ */
+export function swap(cursor: TurnCursor, a: string, b: string): TurnCursor {
+  if (a === b) throw new Error(`"${a}" cannot take its own place`);
+  const [one, two] = [a, b].map((id) => {
+    if (id === cursor.current) {
+      throw new Error(`"${id}" cannot move during its own turn`);
+    }
+    const found = cursor.order.find((participant) => participant.id === id);
+    if (!found) throw new Error(`"${id}" does not take part`);
+    return found;
+  });
+  return {
+    ...cursor,
+    order: cursor.order.map((participant) => {
+      const { initiative } = participant;
+      if (participant === one) return { ...two, initiative };
+      return participant === two ? { ...one, initiative } : participant;
+    }),
+  };
+}
+
 /** Who plays after the current turn; `null` when all have left. */
 export function nextTurn({
   order,

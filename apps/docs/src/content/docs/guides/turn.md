@@ -50,6 +50,7 @@ The cursor is plain data. These functions return a new one, and work between two
 | `leave(cursor, id)`                | Marks a participant as gone                                              |
 | `rejoin(cursor, id)`               | Brings back a participant who had left, at the same place                |
 | `moveBefore(cursor, id, other)`    | Moves a participant right before another one, whose initiative they take |
+| `swap(cursor, a, b)`               | Exchanges the places and the initiatives of two participants             |
 | `nextTurn(cursor)`                 | Gives the `id` and `round` of the next turn, or `null`                   |
 
 ```ts
@@ -59,7 +60,7 @@ ctx.update((game) => {
 ```
 
 - A participant who comes in, comes back or moves above the current one plays from the next round on.
-- `moveBefore` throws for the participant whose turn it is.
+- `moveBefore` and `swap` throw for the participant whose turn it is.
 - Someone who leaves stays in `order`, with `left: true`. Their id cannot join again: bring them back with `rejoin`.
 - Leaving is not being out of action: an unconscious creature keeps its turns until your game calls `leave`.
 - Once all have left, `current` is `null` at the end of the turn. The next to join, or to come back, takes the turn.
@@ -123,7 +124,7 @@ At the end of the last phase, the turn fails with an `InvariantViolationError` i
 - left the list unsorted;
 - changed `current` or `round`: only `run` does.
 
-`join`, `leave`, `rejoin` and `moveBefore` always respect these rules.
+`join`, `leave`, `rejoin`, `moveBefore` and `swap` always respect these rules.
 
 ## The end of the turn
 

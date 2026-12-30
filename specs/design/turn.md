@@ -1,6 +1,6 @@
 # `@fdw-tgk/turn`
 
-Statut : implémenté (lot 1), décisions validées le 29 décembre 2026 ; complété le même jour par `rejoin` et `moveBefore`. Repris de `objective.md` (fdw-dnd5) le 29 décembre 2026.
+Statut : implémenté (lot 1), décisions validées le 29 décembre 2026 ; complété le même jour par `rejoin` et `moveBefore`, puis le 30 décembre 2026 par `swap`. Repris de `objective.md` (fdw-dnd5) le 29 décembre 2026.
 
 - Un **curseur de tour** (liste triée par initiative et pointeur), plutôt qu'une machine à états.
 - Un pipeline de tour avec ses phases : début, actions, fin.
@@ -31,6 +31,7 @@ function join(cursor, newcomer): TurnCursor;
 function leave(cursor, id): TurnCursor;
 function rejoin(cursor, id): TurnCursor;
 function moveBefore(cursor, id, other): TurnCursor;
+function swap(cursor, a, b): TurnCursor;
 function nextTurn(cursor): { id: string; round: number } | null;
 
 type TurnEvents = {
@@ -79,6 +80,7 @@ while (state.turn.current !== null && !state.over) {
 - `leave` **marque** le participant au lieu de le retirer. Il peut ainsi partir pendant son propre tour sans que la suite se perde, et les invariants comparent la liste d'avant et celle d'après.
 - `rejoin` fait revenir un participant parti, à sa place et avec son initiative. Au-dessus du tour en cours, il joue au round suivant. S'il n'y avait plus personne, il prend la main.
 - `moveBefore` place un participant juste avant un autre, dont il prend l'initiative : une monture suit ainsi son cavalier. Le participant dont c'est le tour ne peut pas bouger, car des tours seraient perdus ou doublés.
+- `swap` échange la place et l'initiative de deux participants. Aucun des deux ne peut être celui dont c'est le tour, pour la même raison.
 - Le round augmente quand le pointeur repasse au début de la liste. Un participant seul enchaîne donc ses tours, un round chacun.
 - Quand tout le monde est parti, `current` vaut `null` à la fin du tour et le round ne bouge plus. Le premier `join` qui suit prend la main.
 - `join` avec un identifiant connu et `leave` avec un identifiant inconnu sont des erreurs, comme une initiative qui n'est pas un nombre fini. `leave` d'un participant déjà parti et `rejoin` d'un présent ne changent rien.
@@ -98,7 +100,7 @@ Un `run` joue **un** tour, celui de `current`, puis avance le curseur. Le tour e
 Vérifiés à la fin de `end`, donc après le dernier middleware du jeu et avant l'avance du curseur, que `Turn` fait seul. Un invariant ne reçoit que la valeur à vérifier : `run` les construit donc à partir du curseur de départ. Ceux de l'appelant sont vérifiés au commit, sur le curseur avancé.
 
 1. Les identifiants sont uniques.
-2. Les participants de départ sont toujours là. Leur place et leur initiative peuvent changer, depuis `moveBefore` ; l'invariant 3 garde la liste cohérente.
+2. Les participants de départ sont toujours là. Leur place et leur initiative peuvent changer, depuis `moveBefore` et `swap` ; l'invariant 3 garde la liste cohérente.
 3. La liste est triée par initiative décroissante.
 4. `current` et `round` sont toujours ceux du tour joué.
 

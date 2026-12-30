@@ -6,6 +6,7 @@ import {
   moveBefore,
   nextTurn,
   rejoin,
+  swap,
 } from './cursor.js';
 import type { TurnCursor } from './types.js';
 
@@ -188,6 +189,35 @@ describe('moveBefore', () => {
     expect(() => moveBefore(trio(), 'low', 'low')).toThrow('"low"');
     expect(() => moveBefore(trio(), 'ghost', 'low')).toThrow('"ghost"');
     expect(() => moveBefore(trio(), 'low', 'ghost')).toThrow('"ghost"');
+  });
+});
+
+describe('swap', () => {
+  it('exchanges the places and the initiatives, and nothing else', () => {
+    const cursor = leave({ ...trio(), current: 'mid' }, 'low');
+    expect(swap(cursor, 'low', 'high')).toEqual({
+      ...cursor,
+      order: [
+        { id: 'low', initiative: 20, left: true },
+        cursor.order[1],
+        { id: 'high', initiative: 5, left: false },
+      ],
+    });
+    expect(swap(cursor, 'high', 'low')).toEqual(swap(cursor, 'low', 'high'));
+    expect(ids(cursor)).toEqual(['high', 'mid', 'low']);
+  });
+
+  it('refuses the one who plays, itself and unknown ids', () => {
+    for (const pair of [
+      ['high', 'low'],
+      ['low', 'high'],
+    ] as const) {
+      expect(() => swap(trio(), ...pair)).toThrow(
+        '"high" cannot move during its own turn',
+      );
+    }
+    expect(() => swap(trio(), 'low', 'low')).toThrow('its own place');
+    expect(() => swap(trio(), 'low', 'ghost')).toThrow('"ghost"');
   });
 });
 
