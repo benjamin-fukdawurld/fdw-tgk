@@ -4,6 +4,7 @@ Ce qui a été fait, la date la plus récente en haut. Ce qui reste : [roadmap.m
 
 ## 29 décembre 2026
 
+- **`@fdw-tgk/turn` : revenir et changer de place.** `rejoin` fait revenir un participant parti, `moveBefore` le place juste avant un autre, dont il prend l'initiative. Le besoin vient de `@fdw-dnd5/combat`, pour un mort ramené à la vie et une monture qui suit son cavalier. L'invariant du curseur n'interdit plus que de retirer un participant.
 - **`@fdw-tgk/dice` accepte un montant fixe** : `3` se lit, s'écrit et se lance sans aucun dé. Le besoin vient de `@fdw-dnd5/equipment`, pour une arme sans dé.
 - **Lot 3, la publication de la documentation** : [en ligne](https://benjamin-fukdawurld.github.io/fdw-tgk/). Le lot 3 est terminé ; chaque page du site publié répond et chaque exemple y affiche la même sortie que Node.
   - Sur `main`, la CI publie sur GitHub Pages la documentation qu'elle vient de vérifier (job `publish`). Un push n'interrompt plus une CI de `main` en cours.

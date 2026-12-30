@@ -15,16 +15,10 @@ export function cursorInvariants(
         : 'a participant is in the turn order twice',
 
     ({ turn: { order } }) => {
-      const known = new Set(before.order.map(({ id }) => id));
-      const kept = order.filter(({ id }) => known.has(id));
-      return kept.length === before.order.length &&
-        kept.every(
-          ({ id, initiative }, index) =>
-            id === before.order[index].id &&
-            initiative === before.order[index].initiative,
-        )
+      const ids = new Set(order.map(({ id }) => id));
+      return before.order.every(({ id }) => ids.has(id))
         ? null
-        : 'a participant was removed, moved or given another initiative';
+        : 'a participant was removed';
     },
 
     ({ turn: { order } }) =>

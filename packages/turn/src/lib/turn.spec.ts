@@ -9,7 +9,7 @@ import {
   type Middleware,
 } from '@fdw-kit/pipeline';
 import * as fc from 'fast-check';
-import { createCursor, join, leave } from './cursor.js';
+import { createCursor, join, leave, moveBefore, rejoin } from './cursor.js';
 import { Turn } from './turn.js';
 import type { Newcomer, TurnCursor, TurnEvents } from './types.js';
 
@@ -311,11 +311,11 @@ describe('the invariants', () => {
     ],
     ['a participant removed', 'removed', ({ order }) => order.splice(1, 1)],
     ['the one playing removed', 'removed', ({ order }) => order.splice(0, 1)],
-    ['participants moved', 'moved', ({ order }) => order.reverse()],
+    ['the list reversed', 'not sorted', ({ order }) => order.reverse()],
     [
-      'another initiative',
-      'another initiative',
-      ({ order }) => (order[1].initiative = 11),
+      'an initiative out of order',
+      'not sorted',
+      ({ order }) => (order[1].initiative = 4),
     ],
     [
       'a newcomer in the wrong place',
@@ -346,6 +346,21 @@ describe('the invariants', () => {
       expect(error).toBeInstanceOf(InvariantViolationError);
       expect((error as Error).message).toContain(message);
       expect(input).toEqual(game());
+    }
+  });
+
+  it('accept a return and a move, in any phase', async () => {
+    for (const phase of PHASES) {
+      const { on, play } = setup();
+      on(phase, async (ctx) => {
+        ctx.update((draft) => {
+          const back = rejoin(leave(draft.turn, 'b'), 'b');
+          draft.turn = moveBefore(back, 'c', 'b');
+        });
+      });
+      const value = await play(game());
+      expect(value.turn).toMatchObject({ current: 'c', round: 1 });
+      expect(value.turn.order.map(({ id }) => id)).toEqual(['a', 'c', 'b']);
     }
   });
 

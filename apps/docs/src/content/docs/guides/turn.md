@@ -44,11 +44,13 @@ const cursor = createCursor([
 
 The cursor is plain data. These functions return a new one, and work between two turns as well as in an `update`:
 
-| Function                           | What it does                                           |
-| ---------------------------------- | ------------------------------------------------------ |
-| `join(cursor, { id, initiative })` | Adds a participant, after those of equal initiative    |
-| `leave(cursor, id)`                | Marks a participant as gone, for good                  |
-| `nextTurn(cursor)`                 | Gives the `id` and `round` of the next turn, or `null` |
+| Function                           | What it does                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `join(cursor, { id, initiative })` | Adds a participant, after those of equal initiative                      |
+| `leave(cursor, id)`                | Marks a participant as gone                                              |
+| `rejoin(cursor, id)`               | Brings back a participant who had left, at the same place                |
+| `moveBefore(cursor, id, other)`    | Moves a participant right before another one, whose initiative they take |
+| `nextTurn(cursor)`                 | Gives the `id` and `round` of the next turn, or `null`                   |
 
 ```ts
 ctx.update((game) => {
@@ -56,11 +58,12 @@ ctx.update((game) => {
 });
 ```
 
-- A newcomer placed above the current participant plays from the next round on.
-- Someone who leaves stays in `order`, with `left: true`. Their id cannot join again.
+- A participant who comes in, comes back or moves above the current one plays from the next round on.
+- `moveBefore` throws for the participant whose turn it is.
+- Someone who leaves stays in `order`, with `left: true`. Their id cannot join again: bring them back with `rejoin`.
 - Leaving is not being out of action: an unconscious creature keeps its turns until your game calls `leave`.
-- Once all have left, `current` is `null` at the end of the turn. The next to join takes the turn.
-- `join` throws on a known id, `leave` on an unknown one.
+- Once all have left, `current` is `null` at the end of the turn. The next to join, or to come back, takes the turn.
+- `join` throws on a known id, the others on an unknown one.
 
 ## The three phases
 
@@ -116,11 +119,11 @@ Nothing leaves before the end of the turn either. An interface that shows each a
 At the end of the last phase, the turn fails with an `InvariantViolationError` if a middleware has:
 
 - put the same id in the list twice;
-- removed a participant, moved one, or changed their initiative;
+- removed a participant;
 - left the list unsorted;
 - changed `current` or `round`: only `run` does.
 
-`join` and `leave` always respect these rules.
+`join`, `leave`, `rejoin` and `moveBefore` always respect these rules.
 
 ## The end of the turn
 

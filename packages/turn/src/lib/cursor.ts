@@ -41,8 +41,8 @@ export function join(cursor: TurnCursor, newcomer: Newcomer): TurnCursor {
 }
 
 /**
- * Marks a participant as gone, for good; does nothing if they already are. The
- * pointer does not move, even if the turn is theirs: it does when it ends.
+ * Marks a participant as gone, until `rejoin`; does nothing if they already are.
+ * The pointer does not move, even if the turn is theirs: it does when it ends.
  */
 export function leave(cursor: TurnCursor, id: string): TurnCursor {
   if (!cursor.order.some((participant) => participant.id === id)) {
@@ -53,6 +53,53 @@ export function leave(cursor: TurnCursor, id: string): TurnCursor {
     order: cursor.order.map((participant) =>
       participant.id === id ? { ...participant, left: true } : participant,
     ),
+  };
+}
+
+/**
+ * Brings back a participant who had left, at the same place; does nothing if
+ * they are there. Above the current participant, they play from the next round
+ * on. When all had left, they take the turn.
+ */
+export function rejoin(cursor: TurnCursor, id: string): TurnCursor {
+  if (!cursor.order.some((participant) => participant.id === id)) {
+    throw new Error(`"${id}" does not take part`);
+  }
+  return {
+    ...cursor,
+    order: cursor.order.map((participant) =>
+      participant.id === id ? { ...participant, left: false } : participant,
+    ),
+    current: cursor.current ?? id,
+  };
+}
+
+/**
+ * Moves a participant right before another one, whose initiative they take.
+ * Before the current participant, they play from the next round on. The one
+ * whose turn it is cannot move: the turns after it would be lost, or doubled.
+ */
+export function moveBefore(
+  cursor: TurnCursor,
+  id: string,
+  other: string,
+): TurnCursor {
+  if (id === cursor.current) {
+    throw new Error(`"${id}" cannot move during its own turn`);
+  }
+  const moved = cursor.order.find((participant) => participant.id === id);
+  if (!moved) throw new Error(`"${id}" does not take part`);
+  const rest = cursor.order.filter((participant) => participant !== moved);
+  const index = rest.findIndex((participant) => participant.id === other);
+  if (index === -1) throw new Error(`"${other}" does not take part`);
+  const { initiative } = rest[index];
+  return {
+    ...cursor,
+    order: [
+      ...rest.slice(0, index),
+      { ...moved, initiative },
+      ...rest.slice(index),
+    ],
   };
 }
 

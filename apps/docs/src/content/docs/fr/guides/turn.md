@@ -44,11 +44,13 @@ const cursor = createCursor([
 
 Le curseur est une simple donnée. Ces fonctions en renvoient un nouveau, et s'utilisent entre deux tours comme dans un `update` :
 
-| Fonction                           | Ce qu'elle fait                                       |
-| ---------------------------------- | ----------------------------------------------------- |
-| `join(cursor, { id, initiative })` | Ajoute un participant, après ceux de même initiative  |
-| `leave(cursor, id)`                | Marque un participant comme parti, définitivement     |
-| `nextTurn(cursor)`                 | Donne l'`id` et le `round` du tour suivant, ou `null` |
+| Fonction                           | Ce qu'elle fait                                                       |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| `join(cursor, { id, initiative })` | Ajoute un participant, après ceux de même initiative                  |
+| `leave(cursor, id)`                | Marque un participant comme parti                                     |
+| `rejoin(cursor, id)`               | Fait revenir un participant parti, à la même place                    |
+| `moveBefore(cursor, id, other)`    | Place un participant juste avant un autre, dont il prend l'initiative |
+| `nextTurn(cursor)`                 | Donne l'`id` et le `round` du tour suivant, ou `null`                 |
 
 ```ts
 ctx.update((game) => {
@@ -56,11 +58,12 @@ ctx.update((game) => {
 });
 ```
 
-- Un arrivant placé au-dessus du participant courant joue à partir du round suivant.
-- Celui qui part reste dans `order`, avec `left: true`. Son identifiant ne peut pas revenir.
+- Celui qui arrive, revient ou se déplace au-dessus du participant courant joue à partir du round suivant.
+- `moveBefore` lève une erreur pour le participant dont c'est le tour.
+- Celui qui part reste dans `order`, avec `left: true`. Son identifiant ne peut plus passer par `join` : `rejoin` le fait revenir.
 - Partir n'est pas être hors de combat : une créature inconsciente garde ses tours tant que votre jeu n'appelle pas `leave`.
-- Quand tous sont partis, `current` vaut `null` à la fin du tour. Le prochain arrivant prend la main.
-- `join` lève une erreur pour un identifiant connu, `leave` pour un inconnu.
+- Quand tous sont partis, `current` vaut `null` à la fin du tour. Le prochain qui arrive, ou qui revient, prend la main.
+- `join` lève une erreur pour un identifiant connu, les autres pour un inconnu.
 
 ## Les trois phases
 
@@ -116,11 +119,11 @@ Rien ne sort non plus avant la fin du tour. Une interface qui montre chaque acti
 À la fin de la dernière phase, le tour échoue avec une `InvariantViolationError` si un middleware a :
 
 - mis deux fois le même identifiant dans la liste ;
-- retiré ou déplacé un participant, ou changé son initiative ;
+- retiré un participant ;
 - laissé la liste mal triée ;
 - changé `current` ou `round` : seul `run` le fait.
 
-`join` et `leave` respectent toujours ces règles.
+`join`, `leave`, `rejoin` et `moveBefore` respectent toujours ces règles.
 
 ## La fin du tour
 

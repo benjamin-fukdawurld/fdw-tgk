@@ -1,5 +1,12 @@
 import * as fc from 'fast-check';
-import { createCursor, join, leave, nextTurn } from './cursor.js';
+import {
+  createCursor,
+  join,
+  leave,
+  moveBefore,
+  nextTurn,
+  rejoin,
+} from './cursor.js';
 import type { TurnCursor } from './types.js';
 
 const ids = ({ order }: TurnCursor) => order.map(({ id }) => id);
@@ -118,6 +125,69 @@ describe('leave', () => {
 
   it('refuses an unknown id', () => {
     expect(() => leave(trio(), 'ghost')).toThrow('"ghost" does not take part');
+  });
+});
+
+describe('rejoin', () => {
+  it('brings back a participant at the same place', () => {
+    const cursor = trio();
+    const left = leave(cursor, 'mid');
+    expect(rejoin(left, 'mid')).toEqual(cursor);
+    expect(left.order[1].left).toBe(true);
+    expect(rejoin(cursor, 'mid')).toEqual(cursor);
+  });
+
+  it('gives a turn in this round only below the current participant', () => {
+    const cursor = { ...trio(), current: 'mid' };
+    const below = rejoin(leave(cursor, 'low'), 'low');
+    expect(nextTurn(below)).toEqual({ id: 'low', round: 1 });
+    const above = rejoin(leave(cursor, 'high'), 'high');
+    expect(nextTurn(above)).toEqual({ id: 'low', round: 1 });
+  });
+
+  it('gives the turn when all had left', () => {
+    const empty = { ...leave(trio(), 'mid'), current: null };
+    expect(rejoin(empty, 'mid')).toMatchObject({ current: 'mid', round: 1 });
+  });
+
+  it('refuses an unknown id', () => {
+    expect(() => rejoin(trio(), 'ghost')).toThrow('"ghost" does not take part');
+  });
+});
+
+describe('moveBefore', () => {
+  it('takes the place and the initiative, and keeps the rest', () => {
+    const cursor = leave(trio(), 'low');
+    const moved = moveBefore(cursor, 'low', 'mid');
+    expect(moved).toEqual({
+      ...cursor,
+      order: [
+        cursor.order[0],
+        { id: 'low', initiative: 10, left: true },
+        cursor.order[1],
+      ],
+    });
+    expect(ids(cursor)).toEqual(['high', 'mid', 'low']);
+  });
+
+  it('gives no second turn in the round, up or down the list', () => {
+    const cursor = { ...trio(), current: 'mid' };
+    expect(nextTurn(moveBefore(cursor, 'low', 'mid'))).toEqual({
+      id: 'high',
+      round: 2,
+    });
+    const down = moveBefore(cursor, 'high', 'mid');
+    expect(ids(down)).toEqual(['high', 'mid', 'low']);
+    expect(nextTurn(down)).toEqual({ id: 'low', round: 1 });
+  });
+
+  it('refuses the one who plays, itself and unknown ids', () => {
+    expect(() => moveBefore(trio(), 'high', 'low')).toThrow(
+      '"high" cannot move during its own turn',
+    );
+    expect(() => moveBefore(trio(), 'low', 'low')).toThrow('"low"');
+    expect(() => moveBefore(trio(), 'ghost', 'low')).toThrow('"ghost"');
+    expect(() => moveBefore(trio(), 'low', 'ghost')).toThrow('"ghost"');
   });
 });
 
