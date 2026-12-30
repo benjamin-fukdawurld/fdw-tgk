@@ -1,0 +1,19 @@
+---
+title: Marcher sur une carte
+description: Un mur, de la boue, et un garde qui cherche son chemin.
+---
+
+import Example from '../../../../components/Example.astro';
+
+Un garde entend un archer de l'autre côté d'un mur. Le seul passage est une case de boue.
+
+<Example name="map" />
+
+1. **La carte est un dessin.** La légende dit ce que sont `#` et `~`. Les autres lettres, `g` et `a`, sont des marques : le jeu y lit où commencent ses personnages.
+2. **Le mur cache l'archer.** Ils sont à 4 cases l'un de l'autre, mais aucune ligne ne les relie, même par la boue.
+3. **Le chemin passe par la boue.** Le jeu donne le prix de chaque pas, 3 pour la boue : le package ne fait que les additionner.
+4. **Avec 5 à dépenser, le garde atteint la boue, mais ne va pas plus loin.**
+
+Changez le dessin, et tout le reste suit.
+
+Ensuite : les distances, les lignes et les chemins en détail, dans le [guide de la carte](/fdw-tgk/fr/guides/grid/).

@@ -2,6 +2,10 @@
 
 Ce qui a été fait, la date la plus récente en haut. Ce qui reste : [roadmap.md](roadmap.md).
 
+## 30 décembre 2026
+
+- **`@fdw-tgk/grid`** : une carte à cases, sans règle de jeu, selon le [design](design/grid.md). Les distances, les zones de plusieurs cases, les lignes et ce qui les coupe, le chemin le moins cher et les cases à portée, une carte lue depuis un dessin. Avec son guide et le tutoriel « Marcher sur une carte ». Le besoin vient de `@fdw-dnd5/space`.
+
 ## 29 décembre 2026
 
 - **`@fdw-tgk/turn` : revenir et changer de place.** `rejoin` fait revenir un participant parti, `moveBefore` le place juste avant un autre, dont il prend l'initiative. Le besoin vient de `@fdw-dnd5/combat`, pour un mort ramené à la vie et une monture qui suit son cavalier. L'invariant du curseur n'interdit plus que de retirer un participant.

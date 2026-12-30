@@ -1,6 +1,7 @@
 import ambush from './ambush.js';
 import dice from './dice.js';
 import duel from './duel.js';
+import map from './map.js';
 
 /** What the live examples of the tutorials print. */
 async function output(run: (log: (line: string) => void) => Promise<void>) {
@@ -32,6 +33,15 @@ describe('the live examples', () => {
       'Round 2: wolf',
       'Error: the bow broke',
       'Still wolf, 5 arrows',
+    ]);
+  });
+
+  it('map: measures, looks, then walks through the mud', async () => {
+    expect(await output(map)).toEqual([
+      'Distance: 4',
+      'In sight: false',
+      'Path: (1,2) (2,3) (3,4) (4,3) (4,2) (5,1), for 8',
+      'Within 5: 16 cells, 0 beyond the wall',
     ]);
   });
 

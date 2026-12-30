@@ -13,6 +13,12 @@ Ce qui est vérifié, package par package, et ce qui manque. La stratégie : [RE
 - **Vérifié** : la notation, ses variantes, ses montants fixes et ses refus, l'aller-retour entre notation et objet (par propriétés), les bornes d'un lancer (par propriétés), le lanceur aléatoire aux deux bouts de sa plage, le lanceur truqué épuisé ou hors des faces, un lanceur qui rend une face impossible.
 - **Manques** : la répartition statistique du lanceur aléatoire, laissée à `Math.random`.
 
+### `packages/grid`
+
+- **Vérifié** : les trois façons de compter une distance, entre cases et entre zones, la lecture d'un dessin et ses refus, le changement d'une case, les cases d'une ligne (dans une case, sur un bord, par un coin exact), la vue le long d'un mur, à son coin et entre deux murs qui se touchent, le chemin le moins cher, le plus droit à égalité, sans diagonale, limité ou impossible, un coût invalide.
+- **Vérifié au hasard** : une ligne passe par les mêmes cases dans les deux sens, la vue est réciproque quels que soient les murs, aucun chemin n'est battu par une recherche naïve.
+- **Manques** : aucun connu.
+
 ### `apps/docs`
 
 - **Vérifié** : ce qu'affiche chaque exemple vivant des tutoriels (`src/examples/examples.spec.ts`).
@@ -34,6 +40,7 @@ Ce qui est vérifié, package par package, et ce qui manque. La stratégie : [RE
 | ------------- | ------: | -------: | --------: | ---------: |
 | apps/docs     | 100.0 % |  100.0 % |   100.0 % |    100.0 % |
 | packages/dice | 100.0 % |  100.0 % |   100.0 % |    100.0 % |
+| packages/grid | 100.0 % |   99.1 % |   100.0 % |     99.4 % |
 | packages/turn | 100.0 % |  100.0 % |   100.0 % |    100.0 % |
 
 <!-- coverage:end -->
