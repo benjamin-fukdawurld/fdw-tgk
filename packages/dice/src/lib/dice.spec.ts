@@ -12,6 +12,11 @@ const anyDice = fc.record({
   faces: fc.integer({ min: 2, max: 100 }),
   modifier: fc.integer({ min: -50, max: 50 }),
 });
+const fixed = fc.record({
+  count: fc.constant(0),
+  faces: fc.constant(0),
+  modifier: fc.integer({ min: -50, max: 50 }),
+});
 
 describe('the notation', () => {
   it.each([
@@ -20,16 +25,26 @@ describe('the notation', () => {
     ['d20', { count: 1, faces: 20, modifier: 0 }],
     ['3D4', { count: 3, faces: 4, modifier: 0 }],
     ['1d6-0', { count: 1, faces: 6, modifier: 0 }],
+    ['6', { count: 0, faces: 0, modifier: 6 }],
+    ['-2', { count: 0, faces: 0, modifier: -2 }],
+    ['-0', { count: 0, faces: 0, modifier: 0 }],
   ])('reads %s', (notation, dice) => {
     expect(parseDice(notation)).toEqual(dice);
   });
 
-  it.each(['', '6', '2d', '2d6+', '2d6 + 3', '-1d6', '1.5d6', '2d8 1d4'])(
-    'refuses "%s"',
-    (notation) => {
-      expect(() => parseDice(notation)).toThrow(`Invalid dice: "${notation}"`);
-    },
-  );
+  it.each([
+    '',
+    '+6',
+    '1.5',
+    '2d',
+    '2d6+',
+    '2d6 + 3',
+    '-1d6',
+    '1.5d6',
+    '2d8 1d4',
+  ])('refuses "%s"', (notation) => {
+    expect(() => parseDice(notation)).toThrow(`Invalid dice: "${notation}"`);
+  });
 
   it('refuses no dice, and a die of one face', () => {
     expect(() => parseDice('0d6')).toThrow('Invalid number of dice: 0');
@@ -39,7 +54,7 @@ describe('the notation', () => {
   it('writes what it reads', async () => {
     expect(formatDice({ count: 1, faces: 20, modifier: 0 })).toBe('1d20');
     await fc.assert(
-      fc.property(anyDice, (dice) => {
+      fc.property(fc.oneof(anyDice, fixed), (dice) => {
         expect(parseDice(formatDice(dice))).toEqual(dice);
       }),
     );
@@ -53,6 +68,19 @@ describe('rollDice', () => {
       rolls: [4, 1],
       total: 8,
     });
+  });
+
+  it('throws nothing for a fixed amount', () => {
+    expect(rollDice('3', loadedRoller([]))).toEqual({
+      dice: { count: 0, faces: 0, modifier: 3 },
+      rolls: [],
+      total: 3,
+    });
+    const none = { count: 0, faces: 6, modifier: 1 };
+    expect(rollDice(none, loadedRoller([])).dice.faces).toBe(0);
+    expect(() => rollDice({ ...none, count: -1 }, loadedRoller([]))).toThrow(
+      'Invalid number of dice: -1',
+    );
   });
 
   it('may give a negative total', () => {

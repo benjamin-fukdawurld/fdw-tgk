@@ -21,8 +21,9 @@ const { rolls, total } = rollDice('2d6+3', roller); // [4, 1], 8
 | `2d6+3`  | Deux dés à six faces, plus 3                |
 | `1d8-1`  | Un dé à huit faces, moins 1                 |
 | `d20`    | Un dé à vingt faces ; `formatDice` : `1d20` |
+| `3`      | Un montant fixe : aucun dé n'est lancé      |
 
-`parseDice` donne un objet simple, `{ count, faces, modifier }`, et lève une erreur sur tout le reste, espaces compris. `rollDice` accepte les deux formes.
+`parseDice` donne un objet simple, `{ count, faces, modifier }`, et lève une erreur sur tout le reste, espaces compris. `rollDice` accepte les deux formes. Un montant fixe a un `count` et des `faces` à 0.
 
 Des dés de plusieurs tailles sont plusieurs lancers : il faut savoir ce que chacun a donné.
 

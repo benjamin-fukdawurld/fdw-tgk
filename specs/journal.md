@@ -4,6 +4,7 @@ Ce qui a été fait, la date la plus récente en haut. Ce qui reste : [roadmap.m
 
 ## 29 décembre 2026
 
+- **`@fdw-tgk/dice` accepte un montant fixe** : `3` se lit, s'écrit et se lance sans aucun dé. Le besoin vient de `@fdw-dnd5/equipment`, pour une arme sans dé.
 - **Lot 3, la publication de la documentation** : [en ligne](https://benjamin-fukdawurld.github.io/fdw-tgk/). Le lot 3 est terminé ; chaque page du site publié répond et chaque exemple y affiche la même sortie que Node.
   - Sur `main`, la CI publie sur GitHub Pages la documentation qu'elle vient de vérifier (job `publish`). Un push n'interrompt plus une CI de `main` en cours.
   - `npm run docs:examples` clique sur chaque bouton « Exécuter » dans Chrome et compare avec la sortie de Node. Il pilote le Chrome de la machine (`playwright-core`), sans télécharger de navigateur.

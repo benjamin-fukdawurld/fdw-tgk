@@ -21,8 +21,9 @@ const { rolls, total } = rollDice('2d6+3', roller); // [4, 1], 8
 | `2d6+3`  | Two dice of six faces, plus 3                 |
 | `1d8-1`  | One die of eight faces, minus 1               |
 | `d20`    | One die of twenty faces; `formatDice`: `1d20` |
+| `3`      | A fixed amount: no die is thrown              |
 
-`parseDice` gives a plain object, `{ count, faces, modifier }`, and throws on anything else, spaces included. `rollDice` takes either form.
+`parseDice` gives a plain object, `{ count, faces, modifier }`, and throws on anything else, spaces included. `rollDice` takes either form. A fixed amount has a `count` and `faces` of 0.
 
 Dice of several sizes are several rolls: you need to know what each one gave.
 

@@ -23,7 +23,7 @@ interface DiceRoll {
 
 type Roller = (faces: number) => number; // un dé : de 1 à faces
 
-function parseDice(notation: string): Dice; // "2d6+3", "d20"
+function parseDice(notation: string): Dice; // "2d6+3", "d20", "3"
 function formatDice(dice: Dice): string;
 function rollDice(dice: Dice | string, roller: Roller): DiceRoll;
 
@@ -38,4 +38,5 @@ function loadedRoller(rolls: readonly number[]): Roller; // tests et exemples
 - **Le lanceur est toujours donné**, sans valeur par défaut dans `rollDice` : un hasard caché ne se teste pas. Le jeu en crée un seul et le passe.
 - **`rollDice` vérifie chaque face** : un lanceur défectueux plante au lieu de fausser le jeu.
 - **Le total peut être négatif** (`1d4-3`). Le ramener à 0 ou à 1 est une règle du jeu.
+- **Un montant fixe se note comme des dés** (`3`), avec zéro dé et zéro face : ce qui attend des dés n'a pas de cas à part. `0d6` reste une erreur, sans doute une faute de frappe.
 - **Synchrone** : le résultat d'un dé physique saisi par un joueur s'attend avant, dans un middleware.

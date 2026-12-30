@@ -10,7 +10,7 @@ Ce qui est vérifié, package par package, et ce qui manque. La stratégie : [RE
 
 ### `packages/dice`
 
-- **Vérifié** : la notation, ses variantes et ses refus, l'aller-retour entre notation et objet (par propriétés), les bornes d'un lancer (par propriétés), le lanceur aléatoire aux deux bouts de sa plage, le lanceur truqué épuisé ou hors des faces, un lanceur qui rend une face impossible.
+- **Vérifié** : la notation, ses variantes, ses montants fixes et ses refus, l'aller-retour entre notation et objet (par propriétés), les bornes d'un lancer (par propriétés), le lanceur aléatoire aux deux bouts de sa plage, le lanceur truqué épuisé ou hors des faces, un lanceur qui rend une face impossible.
 - **Manques** : la répartition statistique du lanceur aléatoire, laissée à `Math.random`.
 
 ### `apps/docs`

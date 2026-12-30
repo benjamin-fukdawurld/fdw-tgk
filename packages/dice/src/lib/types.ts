@@ -1,6 +1,8 @@
 /** Dice of one size, and what is added to their sum. Plain data. */
 export interface Dice {
+  /** 0 for a fixed amount, which is then the modifier. */
   count: number;
+  /** 0 without dice. */
   faces: number;
   modifier: number;
 }
