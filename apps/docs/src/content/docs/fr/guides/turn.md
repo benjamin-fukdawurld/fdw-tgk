@@ -51,6 +51,7 @@ Le curseur est une simple donnée. Ces fonctions en renvoient un nouveau, et s'u
 | `rejoin(cursor, id)`               | Fait revenir un participant parti, à la même place                    |
 | `moveBefore(cursor, id, other)`    | Place un participant juste avant un autre, dont il prend l'initiative |
 | `swap(cursor, a, b)`               | Échange la place et l'initiative de deux participants                 |
+| `playAgain(cursor, times?)`        | Donne au participant dont c'est le tour d'autres tours, à la suite    |
 | `nextTurn(cursor)`                 | Donne l'`id` et le `round` du tour suivant, ou `null`                 |
 
 ```ts
@@ -61,6 +62,7 @@ ctx.update((game) => {
 
 - Celui qui arrive, revient ou se déplace au-dessus du participant courant joue à partir du round suivant.
 - `moveBefore` et `swap` lèvent une erreur pour le participant dont c'est le tour.
+- Les tours donnés par `playAgain` se jouent dans le même round, avant tous les autres. Ils sont perdus si le participant part.
 - Celui qui part reste dans `order`, avec `left: true`. Son identifiant ne peut plus passer par `join` : `rejoin` le fait revenir.
 - Partir n'est pas être hors de combat : une créature inconsciente garde ses tours tant que votre jeu n'appelle pas `leave`.
 - Quand tous sont partis, `current` vaut `null` à la fin du tour. Le prochain qui arrive, ou qui revient, prend la main.
@@ -124,7 +126,7 @@ Rien ne sort non plus avant la fin du tour. Une interface qui montre chaque acti
 - laissé la liste mal triée ;
 - changé `current` ou `round` : seul `run` le fait.
 
-`join`, `leave`, `rejoin`, `moveBefore` et `swap` respectent toujours ces règles.
+`join`, `leave`, `rejoin`, `moveBefore`, `swap` et `playAgain` respectent toujours ces règles.
 
 ## La fin du tour
 

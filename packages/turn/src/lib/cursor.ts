@@ -127,17 +127,31 @@ export function swap(cursor: TurnCursor, a: string, b: string): TurnCursor {
   };
 }
 
+/**
+ * Gives the current participant more turns right after this one, in the same
+ * round, before anyone else plays. They are lost if they leave.
+ */
+export function playAgain(cursor: TurnCursor, times = 1): TurnCursor {
+  if (cursor.current === null) throw new Error('Nobody plays');
+  if (!Number.isInteger(times) || times < 1) {
+    throw new RangeError(`Invalid number of turns: ${times}`);
+  }
+  return { ...cursor, again: (cursor.again ?? 0) + times };
+}
+
 /** Who plays after the current turn; `null` when all have left. */
 export function nextTurn({
   order,
   current,
   round,
+  again = 0,
 }: TurnCursor): TurnRef | null {
   if (current === null) return null;
   const index = order.findIndex(({ id }) => id === current);
   if (index === -1) throw new Error(`"${current}" does not take part`);
 
   const present = ({ left }: Participant) => !left;
+  if (again > 0 && present(order[index])) return { id: current, round };
   const following = order.slice(index + 1).find(present);
   if (following) return { id: following.id, round };
   // Back to the top, the current participant included.

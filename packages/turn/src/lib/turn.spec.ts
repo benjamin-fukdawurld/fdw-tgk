@@ -9,7 +9,14 @@ import {
   type Middleware,
 } from '@fdw-kit/pipeline';
 import * as fc from 'fast-check';
-import { createCursor, join, leave, moveBefore, rejoin } from './cursor.js';
+import {
+  createCursor,
+  join,
+  leave,
+  moveBefore,
+  playAgain,
+  rejoin,
+} from './cursor.js';
 import { Turn } from './turn.js';
 import type { Newcomer, TurnCursor, TurnEvents } from './types.js';
 
@@ -142,6 +149,41 @@ describe('a turn', () => {
     expect(turn.removeBySource('buff')).toBe(3);
     expect(turn.removeBySource('buff')).toBe(0);
     expect((await play(game())).log).toEqual([...PHASES, 'kept']);
+  });
+});
+
+describe('turns in a row', () => {
+  it.each([
+    [1, ['1:a', '1:a', '1:b']],
+    [2, ['1:a', '1:a', '1:a', '1:b']],
+  ])('plays %i more before the next one', async (times, expected) => {
+    const { on, play } = setup();
+    const off = on('actions', async (ctx) => {
+      ctx.update((draft) => {
+        draft.turn = playAgain(draft.turn, times);
+      });
+    });
+    let state = game();
+    const played = [];
+    for (let count = 0; count < expected.length; count++) {
+      played.push(`${state.turn.round}:${state.turn.current}`);
+      state = emptied(await play(state));
+      off();
+    }
+    expect(played).toEqual(expected);
+    expect(state.turn).not.toHaveProperty('again');
+  });
+
+  it('are lost when the participant leaves', async () => {
+    const { on, play } = setup();
+    on('actions', async (ctx) => {
+      ctx.update((draft) => {
+        draft.turn = leave(playAgain(draft.turn, 3), 'a');
+      });
+    });
+    const { turn } = await play(game());
+    expect(turn.current).toBe('b');
+    expect(turn).not.toHaveProperty('again');
   });
 });
 

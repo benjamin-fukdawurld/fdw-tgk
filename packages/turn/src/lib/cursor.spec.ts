@@ -5,6 +5,7 @@ import {
   leave,
   moveBefore,
   nextTurn,
+  playAgain,
   rejoin,
   swap,
 } from './cursor.js';
@@ -208,16 +209,36 @@ describe('swap', () => {
   });
 
   it('refuses the one who plays, itself and unknown ids', () => {
-    for (const pair of [
+    for (const [a, b] of [
       ['high', 'low'],
       ['low', 'high'],
     ] as const) {
-      expect(() => swap(trio(), ...pair)).toThrow(
+      expect(() => swap(trio(), a, b)).toThrow(
         '"high" cannot move during its own turn',
       );
     }
     expect(() => swap(trio(), 'low', 'low')).toThrow('its own place');
     expect(() => swap(trio(), 'low', 'ghost')).toThrow('"ghost"');
+  });
+});
+
+describe('playAgain', () => {
+  it('gives more turns in the same round, which add up', () => {
+    const cursor = trio();
+    expect(nextTurn(playAgain(cursor))).toEqual({ id: 'high', round: 1 });
+    expect(playAgain(playAgain(cursor), 2).again).toBe(3);
+    expect(cursor).toEqual(trio());
+  });
+
+  it('gives nothing to who has left', () => {
+    const left = leave(playAgain(trio()), 'high');
+    expect(nextTurn(left)).toEqual({ id: 'mid', round: 1 });
+  });
+
+  it('refuses a number of turns that is none, and an empty list', () => {
+    expect(() => playAgain(trio(), 0)).toThrow(RangeError);
+    expect(() => playAgain(trio(), 1.5)).toThrow(RangeError);
+    expect(() => playAgain(createCursor([]))).toThrow('Nobody plays');
   });
 });
 

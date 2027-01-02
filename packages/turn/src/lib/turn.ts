@@ -102,6 +102,11 @@ export class Turn<
           const next = nextTurn(cursor);
           cursor.current = next?.id ?? null;
           cursor.round = next?.round ?? round;
+          // One of the turns in a row is used, or they are all lost.
+          const isAgain = next?.id === id && next.round === round;
+          const { again = 0 } = cursor;
+          if (isAgain && again > 1) cursor.again = again - 1;
+          else delete cursor.again;
           events.push({ name: 'turn.ended', data: { id, round, next } });
         });
       },

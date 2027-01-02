@@ -1,6 +1,6 @@
 # `@fdw-tgk/turn`
 
-Statut : implémenté (lot 1), décisions validées le 29 décembre 2026 ; complété le même jour par `rejoin` et `moveBefore`, puis le 30 décembre 2026 par `swap`. Repris de `objective.md` (fdw-dnd5) le 29 décembre 2026.
+Statut : implémenté (lot 1), décisions validées le 29 décembre 2026 ; complété le même jour par `rejoin` et `moveBefore`, puis le 30 décembre 2026 par `swap` et le 1er janvier 2027 par `playAgain`. Repris de `objective.md` (fdw-dnd5) le 29 décembre 2026.
 
 - Un **curseur de tour** (liste triée par initiative et pointeur), plutôt qu'une machine à états.
 - Un pipeline de tour avec ses phases : début, actions, fin.
@@ -23,6 +23,7 @@ interface TurnCursor {
   order: Participant[]; // initiative décroissante
   current: string | null; // null : plus personne
   round: number; // à partir de 1
+  again?: number; // tours de plus à la suite
 }
 
 // Fonctions pures, utilisables dans un `update` comme entre deux tours.
@@ -32,6 +33,7 @@ function leave(cursor, id): TurnCursor;
 function rejoin(cursor, id): TurnCursor;
 function moveBefore(cursor, id, other): TurnCursor;
 function swap(cursor, a, b): TurnCursor;
+function playAgain(cursor, times = 1): TurnCursor;
 function nextTurn(cursor): { id: string; round: number } | null;
 
 type TurnEvents = {
@@ -81,6 +83,7 @@ while (state.turn.current !== null && !state.over) {
 - `rejoin` fait revenir un participant parti, à sa place et avec son initiative. Au-dessus du tour en cours, il joue au round suivant. S'il n'y avait plus personne, il prend la main.
 - `moveBefore` place un participant juste avant un autre, dont il prend l'initiative : une monture suit ainsi son cavalier. Le participant dont c'est le tour ne peut pas bouger, car des tours seraient perdus ou doublés.
 - `swap` échange la place et l'initiative de deux participants. Aucun des deux ne peut être celui dont c'est le tour, pour la même raison.
+- `playAgain` donne des tours de plus au participant en cours, juste après celui-ci et dans le même round. Le compte est dans le curseur (`again`), donc sauvegardé avec lui ; il disparaît quand il est épuisé ou que le participant part.
 - Le round augmente quand le pointeur repasse au début de la liste. Un participant seul enchaîne donc ses tours, un round chacun.
 - Quand tout le monde est parti, `current` vaut `null` à la fin du tour et le round ne bouge plus. Le premier `join` qui suit prend la main.
 - `join` avec un identifiant connu et `leave` avec un identifiant inconnu sont des erreurs, comme une initiative qui n'est pas un nombre fini. `leave` d'un participant déjà parti et `rejoin` d'un présent ne changent rien.

@@ -2,6 +2,10 @@
 
 Ce qui a été fait, la date la plus récente en haut. Ce qui reste : [roadmap.md](roadmap.md).
 
+## 1er janvier 2027
+
+- **`@fdw-tgk/turn` : jouer plusieurs tours de suite.** `playAgain` donne au participant en cours des tours de plus, dans le même round. Le besoin vient de `@fdw-dnd5/srd`, pour le sort Arrêt du temps.
+
 ## 30 décembre 2026
 
 - **`@fdw-tgk/turn` : échanger deux places.** `swap` échange la place et l'initiative de deux participants. Le besoin vient de `@fdw-dnd5/combat`, pour le don Vigilant.

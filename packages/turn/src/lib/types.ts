@@ -19,6 +19,8 @@ export interface TurnCursor {
   current: string | null;
   /** From 1; goes up when the turn comes back to the top of the list. */
   round: number;
+  /** How many more turns the current participant plays first: `playAgain`. */
+  again?: number;
 }
 
 /** One turn: who plays it, in which round. */
